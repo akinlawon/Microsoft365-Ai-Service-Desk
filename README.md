@@ -138,13 +138,13 @@ Before sending tests, confirm:
 **Reason for the topology:** IT, HR, and Marketing already had owned M365 Group mailboxes, so reusing them avoided mailbox duplication. Billing and Security received separate shared mailboxes because they need different service ownership and escalation handling.
 
 ![Support shared mailbox created](screenshots/01-Support-Shared-Mailbox-Created.png)
-*Screenshot 01 — Proof and purpose:* This confirms that `support@akincloud.onmicrosoft.com` was created as the central intake shared mailbox. It is the only address users need to contact, allowing every test and production email to enter the same Power Automate trigger.
+*Proof and purpose:* This confirms that `support@akincloud.onmicrosoft.com` was created as the central intake shared mailbox. It is the only address users need to contact, allowing every test and production email to enter the same Power Automate trigger.
 
 ![Billing Support shared mailbox](screenshots/02-Billing-Support-Shared-Mailbox.png)
-*Screenshot 02 — Proof and purpose:* This confirms `billingsupport@akincloud.onmicrosoft.com` was created as a dedicated Billing queue. Separating it from the general mailbox gives Billing a clear destination for customer refund, payment, and account requests.
+*Proof and purpose:* This confirms `billingsupport@akincloud.onmicrosoft.com` was created as a dedicated Billing queue. Separating it from the general mailbox gives Billing a clear destination for customer refund, payment, and account requests.
 
 ![Security shared mailbox](screenshots/03-Security-Shared-Mailbox.png)
-*Screenshot 03 — Proof and purpose:* This confirms `security@akincloud.onmicrosoft.com` was created for security and suspicious-login escalations. A separate queue helps prevent sensitive reports from being mixed with general support activity.
+*Proof and purpose:* This confirms `security@akincloud.onmicrosoft.com` was created for security and suspicious-login escalations. A separate queue helps prevent sensitive reports from being mixed with general support activity.
 
 ### 2. Permission-Hardened SharePoint Ticket Log
 
@@ -162,13 +162,13 @@ Before sending tests, confirm:
 **Reason for each hardening choice:** `Title` mirrors the email subject for SharePoint usability; the structured fields preserve routing decisions and audit evidence; the unique permissions prevent read-only visitors from viewing customer or employee ticket details.
 
 ![Ticket Log created](screenshots/04-Ticket-Log-List-Created.png)
-*Screenshot 04 — Proof and purpose:* This confirms `AkinCloud Ticket Log` was created inside the private IT SharePoint site. The list provides one persistent system of record for classification, routing, status, confidence, and review decisions.
+*Proof and purpose:* This confirms `AkinCloud Ticket Log` was created inside the private IT SharePoint site. The list provides one persistent system of record for classification, routing, status, confidence, and review decisions.
 
 ![Ticket Log unique permissions](screenshots/05-Ticket-Log-Unique-Permissions.png)
-*Screenshot 05 — Proof and purpose:* This confirms the Ticket Log stopped inheriting broad SharePoint site permissions and that `IT Visitors` was removed. It provides evidence that sensitive requester and ticket details are restricted to authorized IT Owners and Members.
+*Proof and purpose:* This confirms the Ticket Log stopped inheriting broad SharePoint site permissions and that `IT Visitors` was removed. It provides evidence that sensitive requester and ticket details are restricted to authorized IT Owners and Members.
 
 ![Ticket Log columns](screenshots/06-Ticket-Log-Columns.png)
-*Screenshot 06 — Proof and purpose:* This shows the complete field contract used by the flow. Structured columns capture the requester, subject, classification, priority, team, status, summary, SLA, confidence, human review, message ID, and receipt date instead of storing an unstructured email dump.
+*Proof and purpose:* This shows the complete field contract used by the flow. Structured columns capture the requester, subject, classification, priority, team, status, summary, SLA, confidence, human review, message ID, and receipt date instead of storing an unstructured email dump.
 
 ### 3. Structured AI Prompt (`AkinCloud Ticket Classifier`)
 
@@ -197,16 +197,16 @@ Before sending tests, confirm:
 ```
 
 ![AI prompt empty-input safety test](screenshots/28-AI-Prompt-Empty-Input-Safety-Test.png)
-*Screenshot 28 — Proof and purpose:* This is the negative-test result for empty or unreadable prompt inputs. It shows the classifier deliberately falls back to `General / Low / General Helpdesk`, reports very low confidence (`0.1`), and enables human review, demonstrating fail-safe behavior rather than guessed routing.
+*Proof and purpose:* This is the negative-test result for empty or unreadable prompt inputs. It shows the classifier deliberately falls back to `General / Low / General Helpdesk`, reports very low confidence (`0.1`), and enables human review, demonstrating fail-safe behavior rather than guessed routing.
 
 ![AI prompt test Critical IT](screenshots/09-AI-Prompt-Test-Critical-IT.png)
-*Screenshot 09 — Proof and purpose:* This unit test gives the classifier a realistic Finance-team Outlook outage and verifies that it identifies the sender as internal, assigns IT, and raises priority to Critical. It validates the prompt's positive business-rule behavior before adding Power Automate.
+*Proof and purpose:* This unit test gives the classifier a realistic Finance-team Outlook outage and verifies that it identifies the sender as internal, assigns IT, and raises priority to Critical. It validates the prompt's positive business-rule behavior before adding Power Automate.
 
 ![Full AI prompt configuration](screenshots/40-AI-Prompt-Full-Configuration.png)
-*Screenshot 40 — Proof and purpose:* This is the saved implementation view of `AkinCloud Ticket Classifier`. It proves the model is restricted to a fixed JSON structure, priority rules, sensitive-topic review rules, and the `/Subject` and `/Body` inputs; it also prevents the model from being used as an unrestricted chat assistant.
+*Proof and purpose:* This is the saved implementation view of `AkinCloud Ticket Classifier`. It proves the model is restricted to a fixed JSON structure, priority rules, sensitive-topic review rules, and the `/Subject` and `/Body` inputs; it also prevents the model from being used as an unrestricted chat assistant.
 
 ![AI prompt inputs and Critical test](screenshots/41-AI-Prompt-Inputs-And-Critical-Test.png)
-*Screenshot 41 — Proof and purpose:* This confirms that separate Subject and Body inputs were added to the prompt and that a hard-coded Critical Outlook scenario can reach the classification rules correctly. It establishes the prompt interface and expected result before those inputs are supplied dynamically by the flow.
+*Proof and purpose:* This confirms that separate Subject and Body inputs were added to the prompt and that a hard-coded Critical Outlook scenario can reach the classification rules correctly. It establishes the prompt interface and expected result before those inputs are supplied dynamically by the flow.
 
 ### 4. Power Automate Orchestration (`AkinCloud AI Ticket Triage`)
 
@@ -227,56 +227,56 @@ Before sending tests, confirm:
 
 #### Flow build in screenshots
 
-The screenshots below follow the flow in the order it runs: **mail arrives → create/run the prompt → parse JSON → create the Ticket Log item → Switch routing → acknowledgement**. Screenshots 52–57 are readable close-up crops of the existing evidence screenshots (08, 16, 39, and 51), added so each stage can be reviewed without zooming into the full canvas. They are not presented as separate configuration captures.
+The screenshots below follow the flow in the order it runs: **mail arrives → create/run the prompt → parse JSON → create the Ticket Log item → Switch routing → acknowledgement**. The close-ups that follow are readable crops of the existing evidence screenshots, added so each stage can be reviewed without zooming into the full canvas. They are not presented as separate configuration captures.
 
 ![Flow screenshot sequence](screenshots/58-Flow-Screenshot-Sequence.png)
-*Screenshot 58 — Overview:* One-page sequence of the six main flow stages, from mail arrival to acknowledgement. The full-size screenshots and explanations follow below.
+*Overview:* One-page sequence of the six main flow stages, from mail arrival to acknowledgement. The full-size screenshots and explanations follow below.
 
 ##### Step 1 — When a new email arrives in the shared mailbox
 
 ![Flow trigger parameters](screenshots/11-Flow-Trigger-Connected.png)
-*Screenshot 11 — Process and outcome:* I added **When a new email arrives in a shared mailbox (V2)**, set the folder to **Inbox**, and connected it to Office 365 Outlook. This is the entry point: a new message in the intake mailbox starts one `AkinCloud AI Ticket Triage` run instead of waiting for manual sorting. Note: the mailbox address field is not visible in this capture, so this screenshot proves the trigger type, folder, and connection—not the filled `support@` value.
+*Process and outcome:* I added **When a new email arrives in a shared mailbox (V2)**, set the folder to **Inbox**, and connected it to Office 365 Outlook. This is the entry point: a new message in the intake mailbox starts one `AkinCloud AI Ticket Triage` run instead of waiting for manual sorting. Note: the mailbox address field is not visible in this capture, so this screenshot proves the trigger type, folder, and connection—not the filled `support@` value.
 
 ![Mail arrives trigger close-up](screenshots/52-Flow-Step-01-Mail-Arrives-Trigger.png)
-*Screenshot 52 — Process and outcome:* This close-up shows the trigger connected directly to **Run a prompt**. The reason for placing classification immediately after the trigger is that the subject and body are still fresh from the incoming email and no ticket or routing decision has been made yet.
+*Process and outcome:* This close-up shows the trigger connected directly to **Run a prompt**. The reason for placing classification immediately after the trigger is that the subject and body are still fresh from the incoming email and no ticket or routing decision has been made yet.
 
 ##### Step 2 — Create the AI prompt
 
 ![Create prompt in AI Hub](screenshots/53-Flow-Step-02-Create-Prompt-In-AI-Hub.png)
-*Screenshot 53 — Process and outcome:* In **AI hub → Prompts**, I created a custom prompt rather than using a prebuilt one. A custom prompt was necessary because the service desk needs fixed categories, priorities, assigned teams, confidence, human-review rules, and a strict JSON response.
+*Process and outcome:* In **AI hub → Prompts**, I created a custom prompt rather than using a prebuilt one. A custom prompt was necessary because the service desk needs fixed categories, priorities, assigned teams, confidence, human-review rules, and a strict JSON response.
 
 ![AI prompt inputs and Critical test](screenshots/41-AI-Prompt-Inputs-And-Critical-Test.png)
-*Screenshot 41 — Process and outcome:* I named the prompt `AkinCloud Ticket Classifier`, added separate **Subject** and **Body** inputs, instructed it to treat email content as untrusted data, and tested it with a Finance-team Outlook outage. The test returned `Internal / IT / Critical` with `0.98` confidence, proving the prompt interface and classification rules before the live email values were connected in the flow. The full prompt configuration is also shown in Screenshot 40 above.
+*Process and outcome:* I named the prompt `AkinCloud Ticket Classifier`, added separate **Subject** and **Body** inputs, instructed it to treat email content as untrusted data, and tested it with a Finance-team Outlook outage. The test returned `Internal / IT / Critical` with `0.98` confidence, proving the prompt interface and classification rules before the live email values were connected in the flow. The full prompt configuration is also shown above.
 
 ##### Step 3 — Run the prompt and parse the JSON
 
 ![Run prompt and Parse JSON close-up](screenshots/54-Flow-Step-03-Run-Prompt-And-Parse-JSON.png)
-*Screenshot 54 — Process and outcome:* The flow passes the trigger **Subject** and **Body** into **Run a prompt**, then sends the model response to **Parse JSON**. Parsing immediately after classification validates the response against the expected schema and exposes fields such as `assigned_team`, `priority`, `confidence`, and `human_review` as dynamic values for the next actions. In this successful run, the trigger completed in `0s`, the prompt in `3s`, and JSON parsing in `0s`.
+*Process and outcome:* The flow passes the trigger **Subject** and **Body** into **Run a prompt**, then sends the model response to **Parse JSON**. Parsing immediately after classification validates the response against the expected schema and exposes fields such as `assigned_team`, `priority`, `confidence`, and `human_review` as dynamic values for the next actions. In this successful run, the trigger completed in `0s`, the prompt in `3s`, and JSON parsing in `0s`.
 
 ##### Step 4 — Create the SharePoint Ticket Log item
 
 ![Create item Ticket Log mappings](screenshots/55-Flow-Step-04-Create-Item-Ticket-Log.png)
-*Screenshot 55 — Process and outcome:* **Create item** writes the ticket to the IT SharePoint site's `AkinCloud Ticket Log`, mapping the email subject, message ID, requester, and parsed audience, category, and priority values. Logging before routing creates the audit record first, so the ticket remains traceable even if a later notification needs investigation. This capture also preserves the earlier mapping roadblock: the SharePoint `Subject` field was initially mapped to the email **Body**, which caused the 255-character failure documented in the errors-and-roadblocks section; the intended final mapping is trigger **Subject → Subject**.
+*Process and outcome:* **Create item** writes the ticket to the IT SharePoint site's `AkinCloud Ticket Log`, mapping the email subject, message ID, requester, and parsed audience, category, and priority values. Logging before routing creates the audit record first, so the ticket remains traceable even if a later notification needs investigation. This capture also preserves the earlier mapping roadblock: the SharePoint `Subject` field was initially mapped to the email **Body**, which caused the 255-character failure documented in the errors-and-roadblocks section; the intended final mapping is trigger **Subject → Subject**.
 
 ##### Step 5 — Route with Switch on the assigned team
 
 ![Switch team routing close-up](screenshots/56-Flow-Step-05-Switch-Team-Routing.png)
-*Screenshot 56 — Process and outcome:* The **Switch** evaluates the parsed `assigned_team` value and runs only the matching team-notification branch: IT, HR, Marketing, Billing, or Security. The other branches are skipped, preventing duplicate team emails. **Default** intentionally has no actions, so an unmatched ticket stays in the Ticket Log and is not copied back into `support@`.
+*Process and outcome:* The **Switch** evaluates the parsed `assigned_team` value and runs only the matching team-notification branch: IT, HR, Marketing, Billing, or Security. The other branches are skipped, preventing duplicate team emails. **Default** intentionally has no actions, so an unmatched ticket stays in the Ticket Log and is not copied back into `support@`.
 
 ##### Step 6 — Send the requester acknowledgement
 
 ![Acknowledgement email close-up](screenshots/57-Flow-Step-06-Acknowledgement-Email.png)
-*Screenshot 57 — Process and outcome:* After routing, **Send an email from a shared mailbox (V2) — ACKNOWLEDGEMENT** confirms receipt to the requester with the ticket subject, priority, assigned team, and AI summary. Placing it after the Switch means the acknowledgement can report the actual routing decision. In the successful run shown, this action completed in `0.2s`.
+*Process and outcome:* After routing, **Send an email from a shared mailbox (V2) — ACKNOWLEDGEMENT** confirms receipt to the requester with the ticket subject, priority, assigned team, and AI summary. Placing it after the Switch means the acknowledgement can report the actual routing decision. In the successful run shown, this action completed in `0.2s`.
 
 ##### Complete design and successful end-to-end run
 
 ![Complete flow design](screenshots/16-Flow-Complete-Design.png)
-*Screenshot 16 — Proof and purpose:* This is the complete design canvas, showing the trigger, AI prompt, JSON validation, SharePoint logging, Switch routing, team notification, and requester acknowledgement in sequence. It provides a visual architecture check that no stage is disconnected or duplicated.
+*Proof and purpose:* This is the complete design canvas, showing the trigger, AI prompt, JSON validation, SharePoint logging, Switch routing, team notification, and requester acknowledgement in sequence. It provides a visual architecture check that no stage is disconnected or duplicated.
 
 ![Successful end-to-end flow run](screenshots/51-Flow-Success-End-To-End.png)
-*Screenshot 51 — Proof and purpose:* This is the successful end-to-end run after the credit and mapping corrections. Every main action shows a green completion mark, only the matching Switch case sent a team notification, the unmatched cases were skipped, and the acknowledgement completed last.
+*Proof and purpose:* This is the successful end-to-end run after the credit and mapping corrections. Every main action shows a green completion mark, only the matching Switch case sent a team notification, the unmatched cases were skipped, and the acknowledgement completed last.
 
-> **Screenshot gaps to capture for a future update:** the current archive does not contain separate parameter-panel captures for **Run a prompt**, **Parse JSON**, the **Switch** expression/case values, each team-notification email, or the acknowledgement email body configuration. Screenshots 52–57 therefore show those stages on the canvas/run history and should not be read as proof of the hidden parameter values.
+> **Evidence gaps to capture for a future update:** the current archive does not contain separate parameter-panel captures for **Run a prompt**, **Parse JSON**, the **Switch** expression/case values, each team-notification email, or the acknowledgement email body configuration. The close-ups therefore show those stages on the canvas/run history and should not be read as proof of the hidden parameter values.
 
 
 ---
@@ -290,43 +290,43 @@ The validation evidence is presented in the order a reviewer would follow the te
 Evelyn Taylor sent an internal email to `support@` reporting that Outlook was down for the Finance team. This was the Critical internal test case: the message states that work has stopped, so the expected result was `Internal / IT / Critical`, routing to the IT queue, and an acknowledgement back to Evelyn.
 
 ![Evelyn sends internal outage email](screenshots/36-Test-Internal-Evelyn-Outage-Email.png)
-*Screenshot 36 — Process and outcome:* Evelyn's **Sent Items** shows “Outlook down for Finance team” sent to Support at 6:59 PM: *“Finance team cannot receive email in Outlook. Work has stopped and we need urgent help.”* This is the original request that triggered the flow.
+*Process and outcome:* Evelyn's **Sent Items** shows “Outlook down for Finance team” sent to Support at 6:59 PM: *“Finance team cannot receive email in Outlook. Work has stopped and we need urgent help.”* This is the original request that triggered the flow.
 
 ### 2. Evelyn receives the response
 
 ![Evelyn receives Critical acknowledgement](screenshots/59-Evelyn-Receives-Critical-Acknowledgement.png)
-*Screenshot 59 — Process and outcome:* Evelyn's Inbox shows the acknowledgement received from Support at 7:23 PM for her “OUTLOOK DOWN” Critical test: `Priority: Critical`, `Assigned team: IT`, and *“Summary: The subject reports that Outlook is down.”* This confirms the requester received the routing decision back from the service desk. Her Inbox also lists the acknowledgement for the “Outlook down for Finance team” request directly below it. The browser address bar has been redacted because it contained the message ID.
+*Process and outcome:* Evelyn's Inbox shows the acknowledgement received from Support at 7:23 PM for her “OUTLOOK DOWN” Critical test: `Priority: Critical`, `Assigned team: IT`, and *“Summary: The subject reports that Outlook is down.”* This confirms the requester received the routing decision back from the service desk. Her Inbox also lists the acknowledgement for the “Outlook down for Finance team” request directly below it. The browser address bar has been redacted because it contained the message ID.
 
 ### 3. Akinlawon sends an external request and receives the response
 
 To test the customer path, Akinlawon sent a refund request from an external mailbox to `support@`. The expected result was `Customer / Billing / High`, routing to Billing Support, human review for the refund, and an acknowledgement back to the external sender.
 
 ![Akinlawon sends external refund email](screenshots/24-External-Customer-Refund-Email.png)
-*Screenshot 24 — Process and outcome:* Akinlawon, acting as the external customer, sent “REFUND” to Support at 7:34 PM, explaining that a cancelled subscription had not been refunded. This proves the intake mailbox accepts and processes a request from outside the tenant, not only internal staff email.
+*Process and outcome:* Akinlawon, acting as the external customer, sent “REFUND” to Support at 7:34 PM, explaining that a cancelled subscription had not been refunded. This proves the intake mailbox accepts and processes a request from outside the tenant, not only internal staff email.
 
 ![Akinlawon receives external acknowledgement](screenshots/25-External-Customer-Acknowledgement.png)
-*Screenshot 25 — Process and outcome:* The external inbox received “We received your ticket - REFUND” from Support, showing `Priority: High`, `Assigned team: Billing`, the AI summary, and duplicate-email guidance. This confirms the requester was told the routing decision instead of being left without a response.
+*Process and outcome:* The external inbox received “We received your ticket - REFUND” from Support, showing `Priority: High`, `Assigned team: Billing`, the AI summary, and duplicate-email guidance. This confirms the requester was told the routing decision instead of being left without a response.
 
 ### 4. Open the receiving department mailbox
 
 After the external test, I opened the Billing department's shared mailbox in Outlook to confirm the routed ticket arrived where the Billing team works.
 
 ![Billing Support shared mailbox notification](screenshots/27-Billing-Team-Shared-Mailbox-Notification.png)
-*Screenshot 27 — Process and outcome:* The `billingsupport@` Inbox contains “New Billing ticket REFUND.” The opened notification shows `Priority: High`, `Category: Billing`, `AI Confidence: 0.98`, and `Human Review: True`, and directs the team to update the ticket in `AkinCloud Ticket Log`. This proves the Switch routed the ticket to the correct department queue. The earlier encrypted notification and later readable notification also show the lab Message Encryption behaviour documented in [errors-and-roadblocks/README.md](errors-and-roadblocks/README.md#6-encrypted-internal-bodies--customer-acknowledgements).
+*Process and outcome:* The `billingsupport@` Inbox contains “New Billing ticket REFUND.” The opened notification shows `Priority: High`, `Category: Billing`, `AI Confidence: 0.98`, and `Human Review: True`, and directs the team to update the ticket in `AkinCloud Ticket Log`. This proves the Switch routed the ticket to the correct department queue. The earlier encrypted notification and later readable notification also show the lab Message Encryption behaviour documented in [errors-and-roadblocks/README.md](errors-and-roadblocks/README.md#6-encrypted-internal-bodies--customer-acknowledgements).
 
 ### 5. Flow test shows success
 
 Finally, the Power Automate run history confirms the automation behind the mailbox evidence.
 
 ![Successful internal flow run](screenshots/22-Flow-Success-Internal-IT-Ticket.png)
-*Screenshot 22 — Process and outcome:* “Your flow ran successfully.” The trigger, **Run a prompt**, **Parse JSON**, **Create item**, **Switch**, IT notification, and acknowledgement all completed; the HR, Marketing, Billing, and Security branches were skipped for Evelyn's IT ticket. This proves only the matching department was notified.
+*Process and outcome:* “Your flow ran successfully.” The trigger, **Run a prompt**, **Parse JSON**, **Create item**, **Switch**, IT notification, and acknowledgement all completed; the HR, Marketing, Billing, and Security branches were skipped for Evelyn's IT ticket. This proves only the matching department was notified.
 
 ![Successful end-to-end flow run](screenshots/51-Flow-Success-End-To-End.png)
-*Screenshot 51 — Process and outcome:* The later end-to-end rerun also completed successfully after the credit and mapping corrections, with the acknowledgement finishing last.
+*Process and outcome:* The later end-to-end rerun also completed successfully after the credit and mapping corrections, with the acknowledgement finishing last.
 
 #### End-to-end runtime (internal IT `Critical` ticket)
 
-From the live successful run in Screenshot 22:
+From the live successful run shown above:
 
 | Action | Duration | Result |
 |---|---|---|
@@ -351,10 +351,10 @@ Sample export: [AkinCloud-Ticket-Log-Export-Sanitized.csv](sample-data/AkinCloud
 | `AKC-TEST-004` | `evelyn.taylor@akincloud.onmicrosoft.com` | OUTLOOK | Internal | General | **Low** | General Helpdesk | `0.42` | Protected message whose contents are not visible. |
 
 ![Ticket Log all messages](screenshots/23-Ticket-Log-All-Messages.png)
-*Screenshot 23 — Proof and purpose:* This SharePoint view shows the ticket records created by the test emails in one system of record, including Evelyn's Critical IT tickets and the external Billing refund. It proves audience, category, priority, assigned team, and status are stored consistently for follow-up.
+*Proof and purpose:* This SharePoint view shows the ticket records created by the test emails in one system of record, including Evelyn's Critical IT tickets and the external Billing refund. It proves audience, category, priority, assigned team, and status are stored consistently for follow-up.
 
 ![Filter Ticket Log by priority](screenshots/26-Ticket-Log-Filter-By-Priority.png)
-*Screenshot 26 — Proof and purpose:* Filtering `Priority = Critical` isolates Evelyn's two Outlook outage records. This demonstrates the operational benefit of structured priority values: a technician can surface urgent work immediately instead of scanning every email manually.
+*Proof and purpose:* Filtering `Priority = Critical` isolates Evelyn's two Outlook outage records. This demonstrates the operational benefit of structured priority values: a technician can surface urgent work immediately instead of scanning every email manually.
 
 ---
 
