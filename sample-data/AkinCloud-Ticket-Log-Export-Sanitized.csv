@@ -1,0 +1,5 @@
+Title,Ticket ID,Requester,Subject,Audience,Category,Priority,Assigned Team,Status,Summary,SLA DUE,Duplicate Count,AI Confidence,Human Review,Internet Message ID,Received Date
+Outlook down for Finance team,AKC-TEST-001,evelyn.taylor@akincloud.onmicrosoft.com,Outlook down for Finance team,Internal,IT,Critical,IT,New,Outlook is reported down for the Finance team.,,0,0.91,True,[redacted],12/13/2026 3:59 PM
+OUTLOOK DOWN,AKC-TEST-002,evelyn.taylor@akincloud.onmicrosoft.com,OUTLOOK DOWN,Internal,IT,Critical,IT,New,The subject reports that Outlook is down.,,0,0.93,True,[redacted],12/13/2026 4:22 PM
+REFUND,AKC-TEST-003,customer@example.com,REFUND,Customer,Billing,High,Billing,New,Customer requests an update on a refund for a cancelled subscription.,,0,0.98,True,[redacted],12/13/2026 4:26 PM
+OUTLOOK,AKC-TEST-004,evelyn.taylor@akincloud.onmicrosoft.com,OUTLOOK,Internal,General,Low,General Helpdesk,New,The email contains a protected message whose contents are not visible.,,0,0.42,True,[redacted],12/13/2026 4:26 PM

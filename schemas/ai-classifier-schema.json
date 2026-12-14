@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AkinCloud Ticket Classifier Output",
+  "description": "Strict structured JSON schema enforced by Power Automate Parse JSON after the AI Builder prompt classifies an incoming support email.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audience",
+    "category",
+    "priority",
+    "assigned_team",
+    "confidence",
+    "human_review",
+    "summary"
+  ],
+  "properties": {
+    "audience": {
+      "type": "string",
+      "enum": ["Internal", "Customer"]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "IT",
+        "HR",
+        "Marketing",
+        "Billing",
+        "Technical",
+        "Account",
+        "Complaint",
+        "Security",
+        "General"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low"]
+    },
+    "assigned_team": {
+      "type": "string",
+      "enum": [
+        "IT",
+        "HR",
+        "Marketing",
+        "Billing",
+        "Security",
+        "Support",
+        "General Helpdesk"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "human_review": {
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    }
+  }
+}
