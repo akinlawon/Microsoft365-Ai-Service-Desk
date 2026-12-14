@@ -301,10 +301,12 @@ Evelyn Taylor sent an internal email to `support@` reporting that Outlook was do
 
 To test the customer path, Akinlawon sent a refund request from an external mailbox to `support@`. The expected result was `Customer / Billing / High`, routing to Billing Support, human review for the refund, and an acknowledgement back to the external sender.
 
-![Akinlawon sends external refund email](screenshots/24-External-Customer-Refund-Email.png)
+<img src="screenshots/24-External-Customer-Refund-Email.png" alt="Akinlawon sends external refund email" width="360">
+
 *Process and outcome:* Akinlawon, acting as the external customer, sent “REFUND” to Support at 7:34 PM, explaining that a cancelled subscription had not been refunded. This proves the intake mailbox accepts and processes a request from outside the tenant, not only internal staff email.
 
-![Akinlawon receives external acknowledgement](screenshots/25-External-Customer-Acknowledgement.png)
+<img src="screenshots/25-External-Customer-Acknowledgement.png" alt="Akinlawon receives external acknowledgement" width="360">
+
 *Process and outcome:* The external inbox received “We received your ticket - REFUND” from Support, showing `Priority: High`, `Assigned team: Billing`, the AI summary, and duplicate-email guidance. This confirms the requester was told the routing decision instead of being left without a response.
 
 ### 4. Open the receiving department mailbox
